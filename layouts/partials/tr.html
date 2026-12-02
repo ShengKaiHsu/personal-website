@@ -1,0 +1,8 @@
+{{- /* Translate a string from the CV into Chinese using data/zh.yaml (Chinese pages only). */ -}}
+{{- $s := . -}}
+{{- if eq site.Language.Lang "zh-tw" -}}
+  {{- with index site.Data.zh $s -}}{{- $s = . -}}{{- end -}}
+  {{- $s = replaceRE `^Advisor: ` "指導教授：" $s -}}
+  {{- $s = replace $s "present" "至今" -}}
+{{- end -}}
+{{- return $s -}}

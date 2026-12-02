@@ -1,0 +1,14 @@
+# Chinese (Taiwan) wording for text that comes from the CV (data/cv.json).
+# Keys are the exact English strings; anything not listed stays in English.
+"Principal Investigator": 研究室主持人
+"Postdoctoral research fellow": 博士後研究員
+"Ph.D.": 博士
+"M.Sc.": 碩士
+"B.Sc.": 學士
+"Biodiversity Research Center, Academia Sinica, Taiwan": 中央研究院生物多樣性研究中心
+"Institute for Genomic Diversity, Cornell University": 美國康乃爾大學基因體多樣性研究所（Institute for Genomic Diversity）
+"Vienna Graduate School of Population Genetics, Univ. of Veterinary Medicine Vienna": 奧地利維也納獸醫大學 維也納族群遺傳學博士學程
+"Department of Agronomy, National Taiwan University": 國立臺灣大學農藝學系
+"Oral": 口頭報告
+"Poster": 海報
+"Advisor: Chih-Wei Tung": 指導教授：董致韡

@@ -8,11 +8,11 @@
     <div>
       <p class="pub-title">
         {{ if .doi }}<a href="{{ .doi }}">{{ .title | markdownify }}</a>{{ else }}{{ .title | markdownify }}{{ end }}
-        {{ if .first_author }}<span class="badge first">First</span>{{ end }}
-        {{ if .co_first_author }}<span class="badge first">Co-first</span>{{ end }}
-        {{ if .senior_author }}<span class="badge senior">Senior</span>{{ end }}
+        {{ if .first_author }}<span class="badge first">{{ i18n "first" }}</span>{{ end }}
+        {{ if .co_first_author }}<span class="badge first">{{ i18n "coFirst" }}</span>{{ end }}
+        {{ if .senior_author }}<span class="badge senior">{{ i18n "senior" }}</span>{{ end }}
       </p>
-      <p class="pub-authors">{{ replace .authors `\*` `<sup class="eq" title="Co-first author">*</sup>` | markdownify }}</p>
+      <p class="pub-authors">{{ $sup := printf `<sup class="eq" title="%s">*</sup>` (i18n "coFirstAuthor") }}{{ replace .authors `\*` $sup | markdownify }}</p>
       <p class="pub-venue">{{ .venue | markdownify }}</p>
     </div>
   </li>
