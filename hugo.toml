@@ -1,7 +1,7 @@
 baseURL = 'https://shengkaihsu.github.io/personal-website/'
-languageCode = 'en-us'
-title = 'Sheng-Kai Hsu'
 disableKinds = ['taxonomy', 'term', 'RSS', 'section']
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
 
 [markup.goldmark.renderer]
   unsafe = true
@@ -9,40 +9,79 @@ disableKinds = ['taxonomy', 'term', 'RSS', 'section']
 # Most content (positions, publications, talks) comes from data/cv.json,
 # which scripts/sync_cv.py generates from https://github.com/ShengKaiHsu/cv.
 # Everything below is hand-edited.
+#
+# Two languages: English at the root, Traditional Chinese (Taiwan) under /zh-tw/.
+# Interface text: i18n/en.toml and i18n/zh-tw.toml. Chinese wording for positions,
+# degrees and talk types from the CV: data/zh.yaml.
+
 [params]
-  description = 'Sheng-Kai Hsu, Principal Investigator at the Biodiversity Research Center, Academia Sinica. Plant ecological genomics.'
-  title = 'Principal Investigator'
-  name_zh = '許聖凱'  # shown beside the English name
+  name_zh = '許聖凱'
   # Square photo at static/images/profile.jpg (480x480 is plenty):
   photo = 'images/profile.jpg'
   # Overrides the email from the CV (data/cv.json):
   email = 'shengkaihsu@as.edu.tw'
   github = 'https://github.com/ShengKaiHsu'
   cv_pdf = 'https://github.com/ShengKaiHsu/cv/raw/main/cv.pdf'
-  # Fill in once the lab site is live:
-  lab_url = 'https://plantecolgenomicslab.github.io/LabWebSite/'
-  lab_name = 'Lab of Plant Ecological Genomics'
 
-  bio = '''
+[languages]
+  [languages.en]
+    languageCode = 'en-US'
+    languageName = 'English'
+    title = 'Sheng-Kai Hsu'
+    weight = 1
+    [languages.en.params]
+      description = 'Sheng-Kai Hsu, Principal Investigator at the Biodiversity Research Center, Academia Sinica. Plant ecological genomics.'
+      title = 'Principal Investigator'
+      lab_url = 'https://plantecolgenomicslab.github.io/LabWebSite/'
+      lab_name = 'Lab of Plant Ecological Genomics'
+      bio = """
 I am a Principal Investigator at the [Biodiversity Research Center, Academia Sinica (BRCAS)](https://biodiv.sinica.edu.tw/) in Taiwan.
 My lab studies plant ecological genomics. We characterize the ecological niches of plant species at large scale,
 use AI to investigate genomes across species, and build predictive models of evolutionary innovation in plants.
 
 My training spans population, evolutionary and quantitative genetics, in both plants and animals.
-'''
+"""
+      [[languages.en.params.interests]]
+        name = 'Plant ecological genomics'
+      [[languages.en.params.interests]]
+        name = 'Ecological niche characterization'
+      [[languages.en.params.interests]]
+        name = 'AI for cross-species genomics'
+      [[languages.en.params.interests]]
+        name = 'Predicting evolutionary innovation'
+      [[languages.en.params.interests]]
+        name = 'Population & quantitative genetics'
+      # Optional news items, newest first.
+      [[languages.en.params.news]]
+        date = '2026'
+        text = 'Started my lab at the Biodiversity Research Center, Academia Sinica.'
 
-  [[params.interests]]
-    name = 'Plant ecological genomics'
-  [[params.interests]]
-    name = 'Ecological niche characterization'
-  [[params.interests]]
-    name = 'AI for cross-species genomics'
-  [[params.interests]]
-    name = 'Predicting evolutionary innovation'
-  [[params.interests]]
-    name = 'Population & quantitative genetics'
+  [languages.zh-tw]
+    languageCode = 'zh-Hant-TW'
+    languageName = '中文'
+    title = '許聖凱'
+    weight = 2
+    [languages.zh-tw.params]
+      description = '許聖凱，中央研究院生物多樣性研究中心研究室主持人，研究植物生態基因體學。'
+      title = '研究室主持人'
+      affiliation = '中央研究院生物多樣性研究中心'
+      lab_url = 'https://plantecolgenomicslab.github.io/LabWebSite/zh-tw/'
+      lab_name = '植物生態基因體學研究室'
+      bio = """
+我是[中央研究院生物多樣性研究中心](https://biodiv.sinica.edu.tw/)的研究室主持人。我的研究室專注於植物生態基因體學：我們以大尺度描繪植物物種的生態區位、運用 AI 跨物種探究基因體，並建立預測植物演化創新的模型。
 
-  # Optional news items, newest first. Delete or add freely.
-  [[params.news]]
-    date = '2026'
-    text = 'Started my lab at the Biodiversity Research Center, Academia Sinica.'
+我的學術訓練涵蓋族群遺傳學、演化遺傳學與數量遺傳學，研究對象橫跨植物與動物。
+"""
+      [[languages.zh-tw.params.interests]]
+        name = '植物生態基因體學'
+      [[languages.zh-tw.params.interests]]
+        name = '生態區位分析'
+      [[languages.zh-tw.params.interests]]
+        name = 'AI 與跨物種基因體學'
+      [[languages.zh-tw.params.interests]]
+        name = '預測演化創新'
+      [[languages.zh-tw.params.interests]]
+        name = '族群與數量遺傳學'
+      [[languages.zh-tw.params.news]]
+        date = '2026'
+        text = '於中央研究院生物多樣性研究中心成立研究室。'

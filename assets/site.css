@@ -208,3 +208,19 @@ h3.minor {
   .dated li, .timeline li, .publist li { grid-template-columns: 1fr; gap: 2px; }
   section { padding: 32px 0; }
 }
+
+/* ===== Traditional Chinese page and language switch ===== */
+html:lang(zh-Hant) {
+  --sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --serif: "Source Serif 4", "Noto Serif TC", "PMingLiU", Georgia, serif;
+}
+html:lang(zh-Hant) body { line-height: 1.75; }
+html:lang(zh-Hant) h3.minor { letter-spacing: .04em; }
+.name-en { font-family: var(--serif); letter-spacing: 0; }
+.lang-switch {
+  display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; flex: none;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  color: var(--muted); font: 600 .8rem var(--sans); text-decoration: none;
+}
+.lang-switch:hover { color: var(--text); border-color: var(--blue); }
+@media (max-width: 640px) { .topnav-right { gap: 8px; } }

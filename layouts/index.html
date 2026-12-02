@@ -2,18 +2,20 @@
 {{ $cv := .Site.Data.cv }}
 {{ $p := .Site.Params }}
 {{ $scholar := index $cv.info "google scholar" }}
+{{ $zh := eq .Site.Language.Lang "zh-tw" }}
 
-<nav class="topnav" aria-label="Sections">
+<nav class="topnav" aria-label="{{ i18n "sections" }}">
   <div class="wrap topnav-inner">
-    <a class="brand" href="#top">{{ $cv.name }}</a>
+    <a class="brand" href="#top">{{ if $zh }}{{ $p.name_zh }}{{ else }}{{ $cv.name }}{{ end }}</a>
     <div class="topnav-right">
       <div class="topnav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-        <a href="#talks">Talks</a>
+        <a href="#about">{{ i18n "about" }}</a>
+        <a href="#experience">{{ i18n "experience" }}</a>
+        <a href="#publications">{{ i18n "publications" }}</a>
+        <a href="#talks">{{ i18n "talks" }}</a>
       </div>
-      <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+      {{ range .AllTranslations }}{{ if ne .Lang $.Lang }}<a class="lang-switch" href="{{ .RelPermalink }}" hreflang="{{ .Language.LanguageCode }}" lang="{{ .Language.LanguageCode }}" title="{{ i18n "switchLangLabel" }}">{{ i18n "switchLang" }}</a>{{ end }}{{ end }}
+      <button type="button" class="theme-toggle" aria-label="{{ i18n "toDark" }}" title="{{ i18n "toDark" }}" data-label-dark="{{ i18n "toDark" }}" data-label-light="{{ i18n "toLight" }}">
         <svg class="moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
       </button>
@@ -24,18 +26,18 @@
 <header class="hero wrap" id="top">
   <div class="portrait">
     {{ with $p.photo }}
-      <img src="{{ . | relURL }}" alt="Portrait of {{ $cv.name }}" width="168" height="168">
+      <img src="{{ . | relURL }}" alt="{{ i18n "portraitOf" }} {{ $cv.name }}" width="168" height="168">
     {{ else }}
       <div class="monogram" aria-hidden="true">SH</div>
     {{ end }}
   </div>
   <div class="hero-text">
-    <h1>{{ $cv.name }}{{ with $p.name_zh }} <span class="name-zh" lang="zh-Hant">{{ . }}</span>{{ end }}</h1>
+    <h1>{{ if $zh }}{{ $p.name_zh }} <span class="name-zh name-en" lang="en">{{ $cv.name }}</span>{{ else }}{{ $cv.name }}{{ with $p.name_zh }} <span class="name-zh" lang="zh-Hant">{{ . }}</span>{{ end }}{{ end }}</h1>
     <p class="role">{{ $p.title }}</p>
-    <p class="affil">{{ $cv.info.affiliation }}</p>
+    <p class="affil">{{ $p.affiliation | default $cv.info.affiliation }}</p>
     <ul class="links">
-      {{ with ($p.email | default $cv.info.email) }}<li><a href="mailto:{{ . }}">{{ partial "icon" "mail" }}Email</a></li>{{ end }}
-      {{ with $p.cv_pdf }}<li><a href="{{ . }}">{{ partial "icon" "doc" }}CV (PDF)</a></li>{{ end }}
+      {{ with ($p.email | default $cv.info.email) }}<li><a href="mailto:{{ . }}">{{ partial "icon" "mail" }}{{ i18n "email" }}</a></li>{{ end }}
+      {{ with $p.cv_pdf }}<li><a href="{{ . }}">{{ partial "icon" "doc" }}{{ i18n "cvPdf" }}</a></li>{{ end }}
       {{ with $scholar }}<li><a href="{{ .url }}">{{ partial "icon" "scholar" }}Google Scholar</a></li>{{ end }}
       {{ with $cv.info.orcid }}<li><a href="{{ .url }}">{{ partial "icon" "orcid" }}ORCID</a></li>{{ end }}
       {{ with $p.github }}<li><a href="{{ . }}">{{ partial "icon" "code" }}GitHub</a></li>{{ end }}
@@ -46,17 +48,17 @@
 
 <main class="wrap">
   <section id="about">
-    <h2>About</h2>
+    <h2>{{ i18n "about" }}</h2>
     <div class="prose">{{ $p.bio | markdownify }}</div>
     {{ with $p.interests }}
-    <h3 class="minor">Research interests</h3>
+    <h3 class="minor">{{ i18n "researchInterests" }}</h3>
     <ul class="tags">{{ range . }}<li>{{ .name }}</li>{{ end }}</ul>
     {{ end }}
   </section>
 
   {{ with $p.news }}
   <section id="news">
-    <h2>News</h2>
+    <h2>{{ i18n "news" }}</h2>
     <ul class="dated">
       {{ range . }}<li><span class="when">{{ .date }}</span><span>{{ .text | markdownify }}</span></li>{{ end }}
     </ul>
@@ -64,15 +66,15 @@
   {{ end }}
 
   <section id="experience">
-    <h2>Positions &amp; Education</h2>
+    <h2>{{ i18n "positions" }}</h2>
     <ol class="timeline">
       {{ range $cv.positions }}
       <li class="{{ .kind }}">
-        <span class="when">{{ .years }}</span>
+        <span class="when">{{ partial "tr" .years }}</span>
         <div>
-          <p class="what">{{ .title }}</p>
-          <p class="where">{{ .place }}</p>
-          {{ with .note }}<p class="note">{{ . }}</p>{{ end }}
+          <p class="what">{{ partial "tr" .title }}</p>
+          <p class="where">{{ partial "tr" .place }}</p>
+          {{ with .note }}<p class="note">{{ partial "tr" . }}</p>{{ end }}
         </div>
       </li>
       {{ end }}
@@ -81,39 +83,39 @@
 
   <section id="publications">
     <div class="section-head">
-      <h2>Publications</h2>
-      <div class="filter" role="group" aria-label="Filter publications">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="first" aria-pressed="false">First &amp; co-first</button>
-        <button type="button" data-filter="senior" aria-pressed="false">Senior author</button>
+      <h2>{{ i18n "publications" }}</h2>
+      <div class="filter" role="group" aria-label="{{ i18n "filterLabel" }}">
+        <button type="button" data-filter="all" aria-pressed="true">{{ i18n "filterAll" }}</button>
+        <button type="button" data-filter="first" aria-pressed="false">{{ i18n "filterFirst" }}</button>
+        <button type="button" data-filter="senior" aria-pressed="false">{{ i18n "filterSenior" }}</button>
       </div>
     </div>
     <p class="legend">
-      <span class="badge first">First</span> first author ·
-      <span class="badge first">Co-first</span> co-first author (<sup class="eq">*</sup>) ·
-      <span class="badge senior">Senior</span> last author
-      {{ with $scholar }}· Full list on <a href="{{ .url }}">Google Scholar</a>{{ end }}
+      <span class="badge first">{{ i18n "first" }}</span> {{ i18n "legendFirst" }} ·
+      <span class="badge first">{{ i18n "coFirst" }}</span> {{ i18n "legendCoFirst" }} (<sup class="eq">*</sup>) ·
+      <span class="badge senior">{{ i18n "senior" }}</span> {{ i18n "legendSenior" }}
+      {{ with $scholar }}· {{ i18n "fullListOn" }} <a href="{{ .url }}">Google Scholar</a>{{ end }}
     </p>
 
     {{ with $cv.preprints }}
-    <h3 class="minor">Preprints</h3>
+    <h3 class="minor">{{ i18n "preprints" }}</h3>
     {{ partial "publist" . }}
     {{ end }}
 
-    <h3 class="minor">Peer-reviewed</h3>
+    <h3 class="minor">{{ i18n "peerReviewed" }}</h3>
     {{ partial "publist" $cv.publications }}
-    <p class="empty" hidden>No papers match this filter.</p>
+    <p class="empty" hidden>{{ i18n "noMatch" }}</p>
   </section>
 
   <section id="talks">
-    <h2>Selected Presentations</h2>
+    <h2>{{ i18n "selectedTalks" }}</h2>
     <ul class="dated talks">
       {{ range $cv.presentations }}
       <li>
         <span class="when">{{ .year }}</span>
         <div>
           <p class="talk-title">{{ .title | markdownify }}</p>
-          <p class="talk-meta"><span class="kind">{{ .kind }}</span> · {{ .venue }}</p>
+          <p class="talk-meta"><span class="kind">{{ partial "tr" .kind }}</span> · {{ .venue }}</p>
         </div>
       </li>
       {{ end }}
@@ -122,7 +124,7 @@
 </main>
 
 <footer class="wrap footer">
-  <p>© {{ now.Year }} {{ $cv.name }}{{ with $cv.updated }} · CV data updated {{ . }}{{ end }}</p>
+  <p>© {{ now.Year }} {{ if $zh }}{{ $p.name_zh }} {{ end }}{{ $cv.name }}{{ with $cv.updated }} · {{ i18n "cvUpdated" }} {{ . }}{{ end }}</p>
 </footer>
 
 <script>
@@ -133,7 +135,7 @@
     function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
     function sync() {
       var dark = root.classList.contains('is-dark');
-      var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      var label = dark ? btn.dataset.labelLight : btn.dataset.labelDark;
       btn.setAttribute('aria-label', label); btn.title = label;
     }
     btn.addEventListener('click', function () {
