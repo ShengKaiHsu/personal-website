@@ -34,7 +34,7 @@
     <p class="role">{{ $p.title }}</p>
     <p class="affil">{{ $cv.info.affiliation }}</p>
     <ul class="links">
-      {{ with $cv.info.email }}<li><a href="mailto:{{ . }}">{{ partial "icon" "mail" }}Email</a></li>{{ end }}
+      {{ with ($p.email | default $cv.info.email) }}<li><a href="mailto:{{ . }}">{{ partial "icon" "mail" }}Email</a></li>{{ end }}
       {{ with $p.cv_pdf }}<li><a href="{{ . }}">{{ partial "icon" "doc" }}CV (PDF)</a></li>{{ end }}
       {{ with $scholar }}<li><a href="{{ .url }}">{{ partial "icon" "scholar" }}Google Scholar</a></li>{{ end }}
       {{ with $cv.info.orcid }}<li><a href="{{ .url }}">{{ partial "icon" "orcid" }}ORCID</a></li>{{ end }}

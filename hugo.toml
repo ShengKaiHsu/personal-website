@@ -15,6 +15,8 @@ disableKinds = ['taxonomy', 'term', 'RSS', 'section']
   name_zh = '許聖凱'  # shown beside the English name
   # Square photo at static/images/profile.jpg (480x480 is plenty):
   photo = 'images/profile.jpg'
+  # Overrides the email from the CV (data/cv.json):
+  email = 'shengkaihsu@as.edu.tw'
   github = 'https://github.com/ShengKaiHsu'
   cv_pdf = 'https://github.com/ShengKaiHsu/cv/raw/main/cv.pdf'
   # Fill in once the lab site is live:
